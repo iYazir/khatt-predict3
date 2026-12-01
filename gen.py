@@ -6,7 +6,7 @@ USAGE = os.path.expanduser("~/.khatt_usage.json")
 def load_env():
     for p in (".env", os.path.expanduser("~/.skills/khatt-predict3/.env")):
         if os.path.isfile(p):
-            for ln in open(p, encoding="utf-8"):
+            for ln in open(p, encoding="utf-8-sig"):
                 if "=" in ln and not ln.lstrip().startswith("#"):
                     k, v = ln.strip().split("=", 1)
                     os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
@@ -26,11 +26,12 @@ def generate(prompt, out="khatt_output.png", tier="smart", ref=None):
     if ref:
         parts.append({"inlineData": {"mimeType": mimetypes.guess_type(ref)[0] or "image/png", "data": base64.b64encode(open(ref, "rb").read()).decode()}})
     body = json.dumps({"contents": [{"parts": parts}], "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]}}).encode("utf-8")
-    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}", data=body, headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", data=body, headers={"Content-Type": "application/json", "X-goog-api-key": key})
     try:
         data = json.loads(urllib.request.urlopen(req, timeout=90).read())
     except urllib.error.HTTPError as e:
-        sys.exit(f"API error {e.code}: {e.read().decode(errors='ignore')}")
+        msg = e.read().decode(errors="ignore")
+        sys.exit(f"Quota limit:0 for {model} on Free Tier — enable Tier 1 billing at https://aistudio.google.com/api-keys" if '"limit: 0"' in msg or "limit: 0" in msg else f"API error {e.code}: {msg[:300]}")
     for part in data.get("candidates", [{}])[0].get("content", {}).get("parts", []):
         inline = part.get("inlineData") or part.get("inline_data")
         if inline and "data" in inline:

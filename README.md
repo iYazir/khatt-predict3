@@ -70,14 +70,21 @@ export GEMINI_API_KEY="AIzaSy_YOUR_FREE_KEY"
 
 ---
 
-## 💬 الاستخدام | Usage
+## 💬 أمثلة البرومبتات والاستخدام | Prompt Examples
 
-اطلب من الوكيل مباشرةً بالعربية أو الإنجليزية:
-> *"صمّم بنر عرضي 16:9 لشركة تقنية مالية بطابع داكن وعنوان «مستقبل المدفوعات» واحفظه في `public/hero.png`."*
+اطلب من الوكيل مباشرةً بالعربية أو الإنجليزية (بدون فتح المتصفح):
 
-أو شغّل المحرّك يدوياً:
+| النوع | مثال البرومبت (Prompt) | المستوى المقترح |
+| :--- | :--- | :--- |
+| **بنر عربي (Fintech)** | *صمّم بنر 16:9 داكن لشركة مدفوعات رقمية بعنوان «مستقبل المدفوعات» واحفظه في `public/hero.png`.* | `smart` |
+| **بوستر خط عربي** | *صمّم ملصقاً فنياً بعبارة «بالعلم نرتقي» بخط عربي متصل ذهبي على خلفية حبرية داكنة.* | `pro` |
+| **بنر ثنائي اللغة** | *Generate a 16:9 minimal SaaS launch banner with Arabic headline «خَطّ — ذكاء بصري» and English subtext "Zero-Browser Studio".* | `smart` |
+| **أيقونة / مسودة سريعة** | *Create a crisp geometric Arabic calligraphy app icon for "Khatt" on a pure `#FFFFFF` surface.* | `fast` |
+| **تعديل صورة موجودة** | *عدّل هذه الصورة `public/hero.png` وأضف إضاءة دافئة مع الحفاظ على النص العربي واضحاً.* | `smart` |
+
+أو شغّل المحرّك يدوياً من الطرفية:
 ```bash
-python3 ~/.skills/khatt-predict3/gen.py "Minimal Kufic geometric fintech banner with connected Arabic calligraphy \"مستقبل المدفوعات\"" public/hero.png smart
+python3 ~/.skills/khatt-predict3/gen.py "Minimal Kufic geometric fintech banner with connected modern Arabic calligraphy \"مستقبل المدفوعات\", accurate RTL letterforms" public/hero.png smart
 ```
 
 ---
@@ -86,7 +93,7 @@ python3 ~/.skills/khatt-predict3/gen.py "Minimal Kufic geometric fintech banner 
 
 لتشغيل **خَطّ (Khatt Predict-3)** مباشرةً داخل **ChatGPT**:
 1. افتح **Explore GPTs → Create → Configure → Create new action**.
-2. اضبط المصادقة **Authentication** على **API Key** ← Query parameter باسم `key` وضع مفتاح `GEMINI_API_KEY`.
+2. اضبط المصادقة **Authentication** على **API Key** ← **Custom** header باسم `X-goog-api-key` (أو Query parameter باسم `key`) وضع مفتاحك من Google AI Studio.
 3. الصق مخطط OpenAPI 3.1 التالي:
 
 ```yaml
