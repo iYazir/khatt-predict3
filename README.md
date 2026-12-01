@@ -1,43 +1,57 @@
-# ✒️ خَطّ — Khatt Predict-3
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3 Stdlib](https://img.shields.io/badge/Python-3.x%20Stdlib%20Only-blue.svg)](gen.py)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-brightgreen.svg)](#installation)
-[![Platforms](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20ChatGPT-black.svg)](#installation)
+# خَطّ — Khatt Predict-3
 
-**خَطّ (Khatt Predict-3)** هو Skill مفتوح المصدر بطابع عربي أصيل لتوليد الصور والتحقّق من سلامة الخط العربي والإنجليزي مباشرةً داخل مشروعك **دون فتح المتصفح**.  
-**An Arabic-themed, zero-browser, bilingual (Arabic & English) image generation and RTL visual-verification skill** powered by Google's Gemini Image API in **45 lines** of standard-library Python—with **isolated per-user keys and daily limits** (`KHATT_DAILY_LIMIT`, default `20`/day).
+**Arabic-first, zero-browser image generation and RTL visual verification for coding agents.**  
+Powered by Google's Gemini Image API in **46 lines** of standard-library Python.
 
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
+[![Python 3 Stdlib](https://img.shields.io/badge/Python-3.x%20Stdlib%20Only-1f6feb.svg)](gen.py)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-2da44e.svg)](#installation)
+[![Agents](https://img.shields.io/badge/Works%20In-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20ChatGPT-111111.svg)](#installation)
 
-## ✨ لماذا خَطّ؟ | Why Khatt Predict-3?
+[English Guide](#predict-3-architecture) | [الدليل العربي](#النسخة-العربية) | [Prompt Examples](#prompt-examples) | [ChatGPT Action](#chatgpt-custom-gpt-action)
 
-- **طابع عربي أصيل (Arabic-First Craft):** 3 مدارس تصميمية مستوحاة من الخط والفن العربي (**كوفي هندسي مُبسّط**، **طابع أندلسي سينمائي**، **لوحة خط جريئة**).
-- **بدون متصفح (Zero Browser):** يحفظ الصورة بصيغة PNG داخل مشروعك ويعرضها مباشرةً عبر أداة القراءة البصرية للوكيل.
-- **حماية الخط العربي (RTL Self-Healing Loop):** يفرض اتصال الحروف واتجاه RTL، وإذا ظهر أي حرف مقطوع أو معكوس يعيد الوكيل التوليد تلقائياً عبر مستوى `pro` (**العميد**).
-- **حدود استخدام مستقلة لكل مستخدم (Per-User Quota & Key):** كل مستخدم يستخدم مفتاحه المجاني من Google AI Studio (مع دعم التحميل التلقائي من `.env`) وحدّ يومي مستقل (`KHATT_DAILY_LIMIT`، الافتراضي `20` صورة يومياً لكل مستخدم).
-- **تعديل الصور (Image-to-Image):** يدعم تمرير صورة مرجعية كمعامل رابع للتعديل أو نقل الأسلوب البصري.
-- **نصف الكود، صفر مكتبات خارجية:** 45 سطراً فقط بلغة بايثون القياسية (`urllib` + `json` + `base64`).
+</div>
 
 ---
 
-## 🎯 مستويات التوقع الثلاثي | Predict-3 Tiers
+## Why Khatt Predict-3?
 
-| Tier | الاسم العربي | Google Gemini API Model | Best For |
+- **Zero Browser Required:** Generates PNGs straight into your project and opens them inline via your agent's native image reader.
+- **Arabic-First Craft:** Routes prompts through 3 visual schools — *Kufic Geometric Minimal*, *Andalusi Editorial*, and *Bold Calligraphic Poster* — while enforcing connected RTL Arabic letterforms.
+- **Self-Healing Typography Loop:** Inspects every generated image automatically; if Arabic letters are disconnected or reversed, refines the prompt and retries on `pro`.
+- **Per-User Keys & Daily Quota:** Each user connects their own Google AI Studio key (`.env` with UTF-8 / UTF-8 BOM auto-loading) and gets an isolated daily counter (`KHATT_DAILY_LIMIT`, default `20` images per day in `~/.khatt_usage.json`).
+- **Image-to-Image Editing:** Pass any reference image as the 4th argument for instant edits or style transfer.
+
+---
+
+## Predict-3 Architecture
+
+| Tier | Arabic Persona | Google Gemini API Model | Best For |
 | :--- | :--- | :--- | :--- |
-| `fast` / `سريع` | **البرق** | `gemini-2.5-flash-image` | مسودات سريعة وتجارب أولية |
-| `smart` / `متوازن` | **الميزان** | `gemini-3.1-flash-image-preview` | الافتراضي لواجهات UI والبنرات ثنائية اللغة |
-| `pro` / `احترافي` | **العميد** | `gemini-3-pro-image-preview` | الخط العربي المعقّد، لوحات 4K، النصوص الدقيقة |
+| `fast` / `سريع` | **البرق** (*Al-Barq*) | `gemini-2.5-flash-image` | Rapid drafts, wireframes, quick iterations |
+| `smart` / `متوازن` | **الميزان** (*Al-Mizan*) | `gemini-3.1-flash-image-preview` | Balanced default for UI assets & bilingual banners |
+| `pro` / `احترافي` | **العميد** (*Al-Ameed*) | `gemini-3-pro-image-preview` | Complex Arabic calligraphy, high-res hero art, strict typography |
 
 ---
 
-## 🚀 التثبيت | Installation (Antigravity, Claude Code & Codex CLI)
+## Installation
 
-### Linux / macOS / Git Bash
+Installs once into `~/.skills/khatt-predict3` and links across **Google Antigravity**, **Claude Code**, **OpenAI Codex CLI**, and **Cursor** simultaneously:
+
+### macOS / Linux / Git Bash
 ```bash
 git clone https://github.com/iYazir/khatt-predict3.git
 cd khatt-predict3
 ./install.sh
+```
+
+### Windows (PowerShell)
+```powershell
+git clone https://github.com/iYazir/khatt-predict3.git
+cd khatt-predict3
+.\install.ps1
 ```
 
 ### `skills` CLI
@@ -45,56 +59,51 @@ cd khatt-predict3
 npx skills add iYazir/khatt-predict3 -g
 ```
 
-### Windows (PowerShell)
-```powershell
-$d="$HOME\.skills\khatt-predict3"; mkdir $d -Force; copy SKILL.md,gen.py $d
-"$HOME\.gemini\config\skills","$HOME\.claude\skills","$HOME\.agents\skills" | % { mkdir $_ -Force; copy $d "$_\khatt-predict3" -Recurse -Force }
-```
-
 ---
 
-## 🔑 مفتاح Google AI Studio المجاني | Free API Key Setup
+## API Key & Personal Daily Limit
 
-1. احصل على مفتاح مجاني من **[Google AI Studio](https://aistudio.google.com/)** ← **Get API key**.
-2. عرّف المتغير في الطرفية:
+1. Create a free or Tier 1 API key at **[Google AI Studio](https://aistudio.google.com/api-keys)**.
+2. Save it once in `~/.skills/khatt-predict3/.env` (or export `GEMINI_API_KEY` in your shell):
 
-**PowerShell (Windows):**
 ```powershell
-$env:GEMINI_API_KEY="AIzaSy_YOUR_FREE_KEY"
+# PowerShell (Windows)
+"GEMINI_API_KEY=YOUR_API_KEY" | Set-Content "$HOME\.skills\khatt-predict3\.env"
+$env:KHATT_DAILY_LIMIT = "20"   # Optional per-user daily cap (0 = unlimited)
 ```
 
-**Bash (macOS / Linux):**
 ```bash
-export GEMINI_API_KEY="AIzaSy_YOUR_FREE_KEY"
+# Bash (macOS / Linux)
+printf 'GEMINI_API_KEY=YOUR_API_KEY\nKHATT_DAILY_LIMIT=20\n' > ~/.skills/khatt-predict3/.env
 ```
 
 ---
 
-## 💬 أمثلة البرومبتات والاستخدام | Prompt Examples
+## Prompt Examples
 
-اطلب من الوكيل مباشرةً بالعربية أو الإنجليزية (بدون فتح المتصفح):
+Ask your agent naturally in Arabic or English—no browser needed:
 
-| النوع | مثال البرومبت (Prompt) | المستوى المقترح |
+| Category | Example Prompt | Tier |
 | :--- | :--- | :--- |
-| **بنر عربي (Fintech)** | *صمّم بنر 16:9 داكن لشركة مدفوعات رقمية بعنوان «مستقبل المدفوعات» واحفظه في `public/hero.png`.* | `smart` |
-| **بوستر خط عربي** | *صمّم ملصقاً فنياً بعبارة «بالعلم نرتقي» بخط عربي متصل ذهبي على خلفية حبرية داكنة.* | `pro` |
-| **بنر ثنائي اللغة** | *Generate a 16:9 minimal SaaS launch banner with Arabic headline «خَطّ — ذكاء بصري» and English subtext "Zero-Browser Studio".* | `smart` |
-| **أيقونة / مسودة سريعة** | *Create a crisp geometric Arabic calligraphy app icon for "Khatt" on a pure `#FFFFFF` surface.* | `fast` |
-| **تعديل صورة موجودة** | *عدّل هذه الصورة `public/hero.png` وأضف إضاءة دافئة مع الحفاظ على النص العربي واضحاً.* | `smart` |
+| **Arabic Fintech Banner** | *Design a 16:9 dark-ink fintech hero banner with the Arabic headline "مستقبل المدفوعات" and save it to `public/hero.png`.* | `smart` |
+| **Calligraphic Poster** | *Create an editorial poster with connected gold Arabic calligraphy "بالعلم نرتقي" on a deep charcoal textured surface.* | `pro` |
+| **Bilingual SaaS Card** | *Generate a 16:9 SaaS launch visual featuring the Arabic title "خَطّ — ذكاء بصري" and English subtitle "Zero-Browser Studio".* | `smart` |
+| **Minimal App Icon** | *Create a crisp geometric Arabic calligraphy icon for "Khatt" on a pure `#FFFFFF` surface.* | `fast` |
+| **Image-to-Image Edit** | *Edit `public/hero.png` to add warm studio rim lighting while keeping the Arabic text sharp and legible.* | `smart` |
 
-أو شغّل المحرّك يدوياً من الطرفية:
+Manual CLI invocation:
 ```bash
 python3 ~/.skills/khatt-predict3/gen.py "Minimal Kufic geometric fintech banner with connected modern Arabic calligraphy \"مستقبل المدفوعات\", accurate RTL letterforms" public/hero.png smart
 ```
 
 ---
 
-## 🤖 ChatGPT Custom GPT Action (بدون ملفات محلية)
+## ChatGPT Custom GPT Action
 
-لتشغيل **خَطّ (Khatt Predict-3)** مباشرةً داخل **ChatGPT**:
-1. افتح **Explore GPTs → Create → Configure → Create new action**.
-2. اضبط المصادقة **Authentication** على **API Key** ← **Custom** header باسم `X-goog-api-key` (أو Query parameter باسم `key`) وضع مفتاحك من Google AI Studio.
-3. الصق مخطط OpenAPI 3.1 التالي:
+Run **Khatt Predict-3** inside **ChatGPT (Web/Desktop)** without local files:
+1. Go to **Explore GPTs → Create → Configure → Create new action**.
+2. Set **Authentication** to **API Key** → **Custom** header `X-goog-api-key` (or Query parameter `key`) with your Google AI Studio key.
+3. Paste this OpenAPI 3.1 schema:
 
 ```yaml
 openapi: 3.1.0
@@ -133,3 +142,26 @@ paths:
         "200":
           description: Generated image inlineData
 ```
+
+---
+
+<div dir="rtl">
+
+## النسخة العربية
+
+**خَطّ (Khatt Predict-3)** هو Skill مفتوح المصدر بطابع عربي أصيل لتوليد الصور والتحقّق من سلامة الخط العربي والإنجليزي مباشرةً داخل مشروعك **دون فتح المتصفح**.
+
+### المميزات الرئيسية
+- **طابع عربي أصيل:** 3 مدارس بصرية مستوحاة من الخط العربي (الكوفي الهندسي المُبسّط، الطابع الأندلسي السينمائي، واللوحة الخطّية الجريئة).
+- **بدون متصفح:** يحفظ الصورة بصيغة PNG داخل مشروعك ويعرضها مباشرةً عبر أداة القراءة البصرية للوكيل.
+- **تصحيح تلقائي للخط العربي (RTL):** يفرض اتصال الحروف وسلامة الاتجاه من اليمين إلى اليسار، وإذا ظهر أي حرف مقطوع أو معكوس يعيد التوليد تلقائياً عبر مستوى `pro` (**العميد**).
+- **حدود استخدام مستقلة لكل مستخدم:** كل مستخدم يعتمد على مفتاحه الخاص من Google AI Studio مع حد يومي شخصي (`KHATT_DAILY_LIMIT`، الافتراضي `20` صورة يومياً).
+- **اعتماد صفري:** ملف بايثون واحد من 46 سطراً باستخدام المكتبة القياسية فقط.
+
+### التثبيت والتشغيل السريع
+1. ثبّت المهارة في **Antigravity** و **Claude Code** و **Codex CLI** و **Cursor** بأمر واحد (`./install.sh` أو `.\install.ps1` على ويندوز).
+2. احصل على مفتاح API من [Google AI Studio](https://aistudio.google.com/api-keys) واحفظه في `~/.skills/khatt-predict3/.env`.
+3. اطلب من الوكيل مباشرةً:
+   > *صمّم بنر عرضي 16:9 لشركة تقنية مالية بطابع داكن وعنوان «مستقبل المدفوعات» واحفظه في `public/hero.png`.*
+
+</div>
