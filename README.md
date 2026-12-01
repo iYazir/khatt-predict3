@@ -35,14 +35,14 @@
 
 ### Linux / macOS / Git Bash
 ```bash
-git clone https://github.com/<username>/khatt-predict3.git
+git clone https://github.com/iYazir/khatt-predict3.git
 cd khatt-predict3
 ./install.sh
 ```
 
 ### `skills` CLI
 ```bash
-npx skills add <username>/khatt-predict3 -g
+npx skills add iYazir/khatt-predict3 -g
 ```
 
 ### Windows (PowerShell)
