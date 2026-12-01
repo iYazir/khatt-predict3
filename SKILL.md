@@ -23,6 +23,7 @@ When the user requests any banner, poster, UI asset, icon, or calligraphy piece:
    ```bash
    python3 ~/.skills/khatt-predict3/gen.py "<enhanced_prompt>" "<output_path.png>" "<fast|smart|pro>" ["<optional_ref_image>"]
    ```
+   - Each user brings their own free `GEMINI_API_KEY` (auto-loaded from `.env` or `~/.skills/khatt-predict3/.env`) and has an isolated daily quota (`KHATT_DAILY_LIMIT`, default `20` images/day in `~/.khatt_usage.json`; set `0` for unlimited).
 
 ## 2. Arabic & English RTL Typography Rules
 

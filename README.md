@@ -6,7 +6,7 @@
 [![Platforms](https://img.shields.io/badge/Works%20With-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20ChatGPT-black.svg)](#installation)
 
 **خَطّ (Khatt Predict-3)** هو Skill مفتوح المصدر بطابع عربي أصيل لتوليد الصور والتحقّق من سلامة الخط العربي والإنجليزي مباشرةً داخل مشروعك **دون فتح المتصفح**.  
-**An Arabic-themed, zero-browser, bilingual (Arabic & English) image generation and RTL visual-verification skill** powered by Google's Gemini Image API in **40 lines** of standard-library Python.
+**An Arabic-themed, zero-browser, bilingual (Arabic & English) image generation and RTL visual-verification skill** powered by Google's Gemini Image API in **45 lines** of standard-library Python—with **isolated per-user keys and daily limits** (`KHATT_DAILY_LIMIT`, default `20`/day).
 
 ---
 
@@ -15,8 +15,9 @@
 - **طابع عربي أصيل (Arabic-First Craft):** 3 مدارس تصميمية مستوحاة من الخط والفن العربي (**كوفي هندسي مُبسّط**، **طابع أندلسي سينمائي**، **لوحة خط جريئة**).
 - **بدون متصفح (Zero Browser):** يحفظ الصورة بصيغة PNG داخل مشروعك ويعرضها مباشرةً عبر أداة القراءة البصرية للوكيل.
 - **حماية الخط العربي (RTL Self-Healing Loop):** يفرض اتصال الحروف واتجاه RTL، وإذا ظهر أي حرف مقطوع أو معكوس يعيد الوكيل التوليد تلقائياً عبر مستوى `pro` (**العميد**).
+- **حدود استخدام مستقلة لكل مستخدم (Per-User Quota & Key):** كل مستخدم يستخدم مفتاحه المجاني من Google AI Studio (مع دعم التحميل التلقائي من `.env`) وحدّ يومي مستقل (`KHATT_DAILY_LIMIT`، الافتراضي `20` صورة يومياً لكل مستخدم).
 - **تعديل الصور (Image-to-Image):** يدعم تمرير صورة مرجعية كمعامل رابع للتعديل أو نقل الأسلوب البصري.
-- **نصف الكود، صفر مكتبات خارجية:** 40 سطراً فقط بلغة بايثون القياسية (`urllib` + `json` + `base64`).
+- **نصف الكود، صفر مكتبات خارجية:** 45 سطراً فقط بلغة بايثون القياسية (`urllib` + `json` + `base64`).
 
 ---
 
