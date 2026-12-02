@@ -15,7 +15,8 @@ def generate(prompt, out="khatt_output.png", tier="smart", ref=None):
     load_env()
     key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not key:
-        sys.exit("Missing GEMINI_API_KEY. Get a free key at https://aistudio.google.com")
+        sys.exit("Missing GEMINI_API_KEY. Get a key at https://aistudio.google.com/api-keys")
+    prompt = sys.stdin.read().strip() if prompt == "-" else (open(prompt[1:], encoding="utf-8-sig").read().strip() if prompt.startswith("@") else prompt)
     limit, today = int(os.environ.get("KHATT_DAILY_LIMIT", "20")), datetime.date.today().isoformat()
     used = json.load(open(USAGE, encoding="utf-8")) if os.path.isfile(USAGE) else {}
     count = used.get("count", 0) if used.get("date") == today else 0
@@ -31,7 +32,7 @@ def generate(prompt, out="khatt_output.png", tier="smart", ref=None):
         data = json.loads(urllib.request.urlopen(req, timeout=90).read())
     except urllib.error.HTTPError as e:
         msg = e.read().decode(errors="ignore")
-        sys.exit(f"Quota limit:0 for {model} on Free Tier — enable Tier 1 billing at https://aistudio.google.com/api-keys" if '"limit: 0"' in msg or "limit: 0" in msg else f"API error {e.code}: {msg[:300]}")
+        sys.exit(f"Billing required (HTTP 402) for {model} — top up credits at https://ai.studio/projects or fall back to built-in generator" if e.code == 402 else (f"Quota limit:0 for {model} on Free Tier — enable Tier 1 billing at https://aistudio.google.com/api-keys" if "limit: 0" in msg else f"API error {e.code}: {msg[:300]}"))
     for part in data.get("candidates", [{}])[0].get("content", {}).get("parts", []):
         inline = part.get("inlineData") or part.get("inline_data")
         if inline and "data" in inline:
@@ -43,4 +44,4 @@ def generate(prompt, out="khatt_output.png", tier="smart", ref=None):
     sys.exit(f"No image returned by {model}: {json.dumps(data, ensure_ascii=False)[:300]}")
 
 if __name__ == "__main__":
-    generate(*sys.argv[1:5]) if len(sys.argv) >= 2 else sys.exit("Usage: gen.py <prompt> [out.png] [fast|smart|pro] [ref_image]")
+    generate(*sys.argv[1:5]) if len(sys.argv) >= 2 else sys.exit("Usage: gen.py <prompt|-|@file> [out.png] [fast|smart|pro] [ref_image]")

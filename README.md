@@ -3,14 +3,15 @@
 # خَطّ — Khatt Predict-3
 
 **Arabic-first, zero-browser image generation and RTL visual verification for coding agents.**  
-Powered by Google's Gemini Image API in **46 lines** of standard-library Python.
+Powered by Google's Gemini Image API in **47 lines** of standard-library Python.
 
+[![Release: v1.0.1](https://img.shields.io/badge/Release-v1.0.1-0969da.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Python 3 Stdlib](https://img.shields.io/badge/Python-3.x%20Stdlib%20Only-1f6feb.svg)](gen.py)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-2da44e.svg)](#installation)
 [![Agents](https://img.shields.io/badge/Works%20In-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20ChatGPT-111111.svg)](#installation)
 
-[English Guide](#predict-3-architecture) | [الدليل العربي](#النسخة-العربية) | [Prompt Examples](#prompt-examples) | [ChatGPT Action](#chatgpt-custom-gpt-action)
+[English Guide](#predict-3-architecture) | [الدليل العربي](#النسخة-العربية) | [Prompt Examples](#prompt-examples) | [Changelog](CHANGELOG.md) | [ChatGPT Action](#chatgpt-custom-gpt-action)
 
 </div>
 
@@ -21,8 +22,9 @@ Powered by Google's Gemini Image API in **46 lines** of standard-library Python.
 - **Zero Browser Required:** Generates PNGs straight into your project and opens them inline via your agent's native image reader.
 - **Arabic-First Craft:** Routes prompts through 3 visual schools — *Kufic Geometric Minimal*, *Andalusi Editorial*, and *Bold Calligraphic Poster* — while enforcing connected RTL Arabic letterforms.
 - **Self-Healing Typography Loop:** Inspects every generated image automatically; if Arabic letters are disconnected or reversed, refines the prompt and retries on `pro`.
-- **Per-User Keys & Daily Quota:** Each user connects their own Google AI Studio key (`.env` with UTF-8 / UTF-8 BOM auto-loading) and gets an isolated daily counter (`KHATT_DAILY_LIMIT`, default `20` images per day in `~/.khatt_usage.json`).
-- **Image-to-Image Editing:** Pass any reference image as the 4th argument for instant edits or style transfer.
+- **Surgical Arabic Text-Fix & Editing:** Pass any `.png`, `.jpg`, or `.webp` reference image as the 4th argument to fix missing words or typos in Arabic headlines while keeping the original layout, highlights, and illustrations intact.
+- **Zero-Quoting Stdin / `@file` Input:** Pass `-` (reads UTF-8 `stdin`) or `@prompt.txt` so Windows PowerShell never splits Arabic quotes or emojis.
+- **Per-User Keys & Daily Quota:** Each user connects their own Google AI Studio key (`.env` with UTF-8 / UTF-8 BOM auto-loading) and gets an isolated daily counter (`KHATT_DAILY_LIMIT`, default `20` images per day in `~/.khatt_usage.json`), with clear `HTTP 402` / `limit: 0` fallback diagnostics.
 
 ---
 
@@ -91,9 +93,17 @@ Ask your agent naturally in Arabic or English—no browser needed:
 | **Minimal App Icon** | *Create a crisp geometric Arabic calligraphy icon for "Khatt" on a pure `#FFFFFF` surface.* | `fast` |
 | **Image-to-Image Edit** | *Edit `public/hero.png` to add warm studio rim lighting while keeping the Arabic text sharp and legible.* | `smart` |
 
-Manual CLI invocation:
+Manual CLI invocation (or pass `-` via `stdin` / `@prompt.txt` for complex Arabic + emoji prompts on Windows):
 ```bash
 python3 ~/.skills/khatt-predict3/gen.py "Minimal Kufic geometric fintech banner with connected modern Arabic calligraphy \"مستقبل المدفوعات\", accurate RTL letterforms" public/hero.png smart
+```
+
+```powershell
+# PowerShell zero-quoting surgical text-fix example
+@'
+Keep the original layout, gold word highlights, illustrations, and footer intact.
+Fix Line 2 to: "بتسويها زمان لما تقدم لي وظيفة،"
+'@ | python "$HOME\.skills\khatt-predict3\gen.py" - fixed.png pro original.webp
 ```
 
 ---
@@ -156,7 +166,7 @@ paths:
 - **بدون متصفح:** يحفظ الصورة بصيغة PNG داخل مشروعك ويعرضها مباشرةً عبر أداة القراءة البصرية للوكيل.
 - **تصحيح تلقائي للخط العربي (RTL):** يفرض اتصال الحروف وسلامة الاتجاه من اليمين إلى اليسار، وإذا ظهر أي حرف مقطوع أو معكوس يعيد التوليد تلقائياً عبر مستوى `pro` (**العميد**).
 - **حدود استخدام مستقلة لكل مستخدم:** كل مستخدم يعتمد على مفتاحه الخاص من Google AI Studio مع حد يومي شخصي (`KHATT_DAILY_LIMIT`، الافتراضي `20` صورة يومياً).
-- **اعتماد صفري:** ملف بايثون واحد من 46 سطراً باستخدام المكتبة القياسية فقط.
+- **اعتماد صفري:** ملف بايثون واحد من 47 سطراً باستخدام المكتبة القياسية فقط.
 
 ### التثبيت والتشغيل السريع
 1. ثبّت المهارة في **Antigravity** و **Claude Code** و **Codex CLI** و **Cursor** بأمر واحد (`./install.sh` أو `.\install.ps1` على ويندوز).
